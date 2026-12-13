@@ -1,0 +1,32 @@
+@host_addr = http://localhost:5200
+@todo_api = /api/v1/todos
+@id = 1
+
+### Get all todos
+GET {{host_addr}}{{todo_api}}
+Accept: application/json
+
+### Get todo by id
+GET {{host_addr}}{{todo_api}}/{{id}}
+Accept: application/json
+
+### create a new todo
+POST {{host_addr}}{{todo_api}}
+Content-Type: application/json
+
+{
+  "task": "new task - 1",
+  "isCompleted": false
+}
+
+### update a todo
+PUT {{host_addr}}{{todo_api}}/{{id}}
+Content-Type: application/json  
+
+{
+  "task": "updated task",
+  "isCompleted": true
+}
+
+### delete a todo
+DELETE {{host_addr}}{{todo_api}}/{{id}} 
