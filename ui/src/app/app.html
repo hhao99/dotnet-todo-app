@@ -1,1 +1,15 @@
-<h1 class="text-2xl text-bold">Todo UI</h1>
+  <div class='m-1 p-1 bg-blue-100 min-h-screen'>
+      <div>
+      <h3>Todo Example</h3>
+      <nav class="flex gap-2">
+        <a routerLink=''>Home</a>
+        <a routerLink='todos'>Todo Example</a>
+      </nav>
+      </div>
+      <main class="flex m-4 min-h-view">
+        <router-outlet />
+      </main>
+      <footer>
+        <h3> Todo example by Eric Hao </h3>
+      </footer>
+    </div>

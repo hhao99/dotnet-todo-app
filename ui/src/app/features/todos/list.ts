@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Todo } from './Todo';
 import { TodoService } from './store';
-import { TodoItem } from './todoitem';
+import { TodoItem } from './item';
 @Component({
   selector: 'todo-list',
   template: `

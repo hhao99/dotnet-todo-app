@@ -44,7 +44,7 @@ export class TodoService {
     });
   }
 
-  async deleteTodo(id:number) {
+  async deleteTodo(id:number|null) {
     const url = `${this.apiUrl}/${id}`;
     this.http.delete<void>(url).subscribe({
       next: ()=> {
