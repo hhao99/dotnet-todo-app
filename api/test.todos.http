@@ -29,4 +29,4 @@ Content-Type: application/json
 }
 
 ### delete a todo
-DELETE {{host_addr}}{{todo_api}}/{{id}} 
+DELETE {{host_addr}}{{todo_api}}/11 

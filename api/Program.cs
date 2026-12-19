@@ -75,6 +75,7 @@ todos.MapPut("/{id:int}", async (int id, CreateTodo updateTodo, TodoDbContext db
 // DELETE /api/v1/todos/{id}
 todos.MapDelete("/{id:int}", async (int id, TodoDbContext db) =>
 {
+    Console.WriteLine($"delete todo with {id}");
     var todo = await db.Todos.FindAsync(id);
     if (todo is null)
     {
