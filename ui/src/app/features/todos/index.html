@@ -1,12 +1,13 @@
-<h1>Task Application</h1>
+<div class="flex flex-col">
+<div class="flex">
+  <h3>Todo App</h3>
+  <nav class="flex m-3 gap-3">
+    <a routerLink="/todos/">home</a>
+    <a routerLink="/todos/list">list</a>
+    <a routerLink="/todos/new">new</a>
+  </nav>
+</div>
 <div class="flex flex-row">
-  <div class="m-2 col-md-5">
-    <todo-new />
-    <hr/>
-
-
-  </div>
-  <div class="m-2 col-md-7">
-    <todo-list />
-  </div>
+  <router-outlet /> 
+</div>
 </div>

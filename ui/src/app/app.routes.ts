@@ -1,7 +1,16 @@
 import { Routes } from '@angular/router';
 import { Home } from './home';
-import { TodoApp } from './features/todos';
+import { TodoApp, TodoList, TodoItem, NewTodo, EditTodo } from './features/todos';
 export const routes: Routes = [
     { path: '', component: Home },  
-    { path: 'todo', component: TodoApp }
+    { 
+        path: 'todos',
+        children: [
+            { path: '', component: TodoApp },
+            { path: 'list', component: TodoList},
+            { path: 'new', component: NewTodo},
+            { path: ':id/edit', component: EditTodo},
+            { path: ':id', component: TodoItem}
+        ]
+    }
 ];
