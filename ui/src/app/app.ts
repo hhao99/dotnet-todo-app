@@ -5,15 +5,15 @@ import { TodoApp } from './features/todos';
 @Component({
   selector: 'app-root',
   template: `
-    <div class='m-1 p-1 bg-blue-100 min-h-screen'>
-      <div>
+    <div class='min-h-screen bg-slate-100 px-6 py-12 sm:py-3'>
+      <div header class='flex justify-between'>
       <h3>Todo Example</h3>
-      <nav>
+      <nav class='flex gap-2'>
         <a routerLink=''>Home</a>
         <a routerLink='todo'>Todo</a>
       </nav>
       </div>
-      <main>
+      <main class='flex mx-4'>
         <router-outlet />
       </main>
       <footer>
