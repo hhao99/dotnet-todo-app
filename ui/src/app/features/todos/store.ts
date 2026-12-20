@@ -12,7 +12,6 @@ export class TodoService {
     defaultValue: [],
   });
 
-
   readonly todos = this.todosResource.value.asReadonly();
   isLoading = this.todosResource.isLoading;
   error = this.todosResource.error;
@@ -69,6 +68,15 @@ export class TodoService {
       }
     })
 
+  }
+
+  async getTodoById(id:number) {
+    const url = `${this.apiUrl}/{id}`;
+    let todo: Todo;
+    this.http.get(url).subscribe( (data)=> {
+      const todo = data as Todo;
+      return todo;
+    })
   }
 
  }
