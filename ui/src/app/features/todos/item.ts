@@ -8,6 +8,7 @@ import { Todo} from './Todo';
   template: `
     <div>
       <a [routerLink]="['/todos',todo().id]">Todo detail</a>
+      <span>id: {{todo().id}}</span>
       <input type='checkbox' [checked]='todo().completed' />
       <span>{{ todo().task }}</span>
       <button class='mx-2' (click)="onDelete()">X</button>

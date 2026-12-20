@@ -1,34 +1,33 @@
-import { Component,signal, inject} from '@angular/core';
+import { Component, signal, inject} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TodoService } from './store';
 import { Todo} from './Todo';
+import { httpResource } from '@angular/common/http';
 @Component({
   selector: 'todo-item',
   template: `
     <div>
-      <h1>todo detail:</h1>
-      <!-- <input type='checkbox' [checked]='todo().completed' />
-      <span>{{ todo().task }}</span>
-      <button class='mx-2' (click)="onDelete()">X</button>
-      <button (click)="onSelect()">S</button> -->
+      @if(todo.isLoading()) {
+        <h3>Loading...</h3>
+      }
+      @else {
+        @if(todo.hasValue()) {
+          <h3>{{todo.value().task}}</h3>
+        }
+        @else {
+          <h5>no content for {{id()}}</h5>
+        }
+      }
     </div>
   `
 })
 export class TodoDetail {
-  readonly store = inject(TodoService);
-  readonly route = inject(ActivatedRoute);
 
-  readonly id = signal<number|null>(null);
-  readonly todo = signal<Todo|null>(null);
+ readonly id = signal(-1);
+ readonly route = inject(ActivatedRoute);
+ todo = httpResource<Todo>(()=> `http://localhost:5200/api/v1/todos/${this.id()}`);
 
-  constructor() {
-    this.route.params.subscribe( (params) => {
-      this.id.set(params['id']);
-      console.log(this.id());
-    })
-  }
-
-  onDelete() {
-    this.store.deleteTodo(this.id());
-  }
+ ngOnInit() {
+  this.id.set(Number.parseInt(this.route.snapshot.paramMap.get('id')!));
+ }
 }

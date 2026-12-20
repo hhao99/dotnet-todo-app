@@ -72,11 +72,7 @@ export class TodoService {
 
   async getTodoById(id:number) {
     const url = `${this.apiUrl}/{id}`;
-    let todo: Todo;
-    this.http.get(url).subscribe( (data)=> {
-      const todo = data as Todo;
-      return todo;
-    })
+    return await this.http.get<Todo>(url);
   }
 
  }
