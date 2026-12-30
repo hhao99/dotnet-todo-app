@@ -1,10 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { Router } from '@angular/router';
+
+// material component
+import { MatFormField } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { Todo } from './Todo';
 import { TodoService } from './store';
 @Component({
   selector: 'todo-new',
+  imports: [FormRoot, FormField,MatFormField, MatInputModule],
   template:`
     @if(store.addTodoError()) {
       <div>Error: @store.addTodoError()</div>
@@ -14,14 +19,13 @@ import { TodoService } from './store';
     }
     @else {
     <form [formRoot]="todoForm" (submit)="onSubmit($event)">
-      <label>new task:
-        <input [formField]="todoForm.task"/>
-        <button type="submit">Add Task</button>
-      </label>
+      <mat-form-field>
+      <mat-label>new task:</mat-label>
+        <input matInput [formField]="todoForm.task"  placeholder="new task ...">
+    </mat-form-field>
     </form>
     }
-  `,
-  imports: [FormRoot, FormField]
+  `
 })
 export class NewTodo {
   store = inject(TodoService);

@@ -5,9 +5,9 @@ import { TodoItem } from './item';
 @Component({
   selector: 'todo-list',
   template: `
-    @if(store.todos()) {
+    @if(store.todos.hasValue()) {
     <div>
-      @for (todo of store.todos(); track todo.id) {
+      @for (todo of store.todos.value(); track todo.id) {
         <todo-item  [todo]="todo" />
       }
     </div>
@@ -16,7 +16,7 @@ import { TodoItem } from './item';
       <div>Loading...</div>
     }
     @if(store.error()) {
-      <div>Error: @store.error()</div>
+      <div>Error: @store.error</div>
     }
   `,
   imports: [TodoItem],

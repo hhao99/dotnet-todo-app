@@ -12,7 +12,7 @@ export class TodoService {
     defaultValue: [],
   });
 
-  readonly todos = this.todosResource.value.asReadonly();
+  readonly todos = this.todosResource.asReadonly();
   isLoading = this.todosResource.isLoading;
   error = this.todosResource.error;
 
@@ -38,6 +38,7 @@ export class TodoService {
       },
       error: (err) => {
         this.addTodoError.set(err);
+        this.addTodoLoading.set(false);
         console.log("Create todo failed: ", err);
       }
     });

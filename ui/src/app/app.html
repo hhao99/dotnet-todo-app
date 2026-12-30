@@ -1,15 +1,17 @@
-  <div class='min-h-screen bg-slate-100 mx-4 py-16'>
-      <div>
-      <h3 class="text-amber-400">Todo Example</h3>
-      <nav class="flex gap-2">
-        <a routerLink=''>Home</a>
-        <a routerLink='todos'>Todo Example</a>
-      </nav>
-      </div>
-      <main class="flex m-4 min-h-view">
+  <div class='flex flex-1 flex-col min-h-screen m-2'>
+      <mat-toolbar class="w-full flex justify-between">
+        <h1>Angular Todo Example</h1>
+
+        <nav class="flex justify-around gap-4">
+          <a routerLink=''>Home</a>
+          <a routerLink='todos'>Todo Example</a>
+        </nav>
+      </mat-toolbar>
+
+      <main class="grow">
         <router-outlet />
       </main>
-      <footer>
+      <footer class="flex justify-center">
         <h3> Todo example by Eric Hao </h3>
       </footer>
     </div>
