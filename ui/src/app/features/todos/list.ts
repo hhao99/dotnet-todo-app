@@ -1,4 +1,7 @@
 import { Component, inject } from '@angular/core';
+// materials
+import { MatCardModule } from '@angular/material/card';
+
 import { Todo } from './Todo';
 import { TodoService } from './store';
 import { TodoItem } from './item';

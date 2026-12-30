@@ -10,6 +10,7 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/animation": "4.0.0-beta.8",
     "@angular/cdk": "^22.3.5",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
