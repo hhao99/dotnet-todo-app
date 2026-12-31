@@ -1,11 +1,11 @@
   <div class='flex flex-1 flex-col min-h-screen m-2'>
-      <mat-toolbar class="w-full flex justify-between">
-        <h1>Angular Todo Example</h1>
+      <mat-toolbar class="flex w-full justify-around">
+        <span>Angular Todo Example</span>
+        <span class="spacer"> </span>
 
-        <nav class="flex justify-around gap-4">
-          <a routerLink=''>Home</a>
-          <a routerLink='todos'>Todo Example</a>
-        </nav>
+        <a matButton routerLink=''>Home</a>
+        <a matButton routerLink='todos'>Todo Example</a>
+
       </mat-toolbar>
 
       <main class="grow">

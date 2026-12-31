@@ -1,0 +1,29 @@
+@if(store.isLoading()) {
+  <h3>Loading data ...</h3>
+}
+@if(store.error()) {
+  <h3>{{store.error()}}</h3>
+}
+
+@if(!store.todos.hasValue()) {
+
+  <h3>no tasks right now...</h3>
+
+} @else {
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Task Lists</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        @for(todo of store.todos.value(); track todo.id ) {
+          <todo-item [todo]="todo" />
+        }
+      </mat-list>
+    </mat-card-content>
+    <mat-card-footer>
+      <mat-card-subtitle><div class="text-sm text-right mx-4">Total {{store.todos.value().length}} tasks.</div></mat-card-subtitle>
+    </mat-card-footer>
+
+  </mat-card>
+}
